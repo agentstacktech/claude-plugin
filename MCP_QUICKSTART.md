@@ -22,7 +22,7 @@ claude mcp list
 /mcp
 ```
 
-Sign in in the browser when Claude asks. The same OAuth server is used by ChatGPT (`/mcp/.well-known/oauth-register`).
+Sign in with **Connect** (OAuth) in the browser when Claude asks. The same OAuth server is used by ChatGPT (`/mcp/.well-known/oauth-register`).
 
 ## Fallback: Device Code bearer
 

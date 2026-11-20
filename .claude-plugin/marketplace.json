@@ -9,11 +9,19 @@
     {
       "name": "agentstack",
       "source": "./",
-      "description": "AgentStack backend for Claude Code — publish sites (/s/), 8DNA, Logic Engine, payments, Agents Fleet, RAG. One MCP tool (agentstack.execute). Live catalog GET /mcp/actions.",
+      "description": "Work Graph control plane for Claude Code: agents.work_next (mcp_work_loop_v1) via agentstack.execute. Catalog search is fallback. Also publish sites (/s/), 8DNA, payments, RAG.",
       "homepage": "https://agentstack.tech",
       "repository": "https://github.com/agentstacktech/claude-plugin",
       "license": "MIT",
-      "keywords": ["mcp", "8dna", "backend", "hosting", "agentstack", "rag", "payments"]
+      "keywords": [
+        "mcp",
+        "8dna",
+        "backend",
+        "hosting",
+        "agentstack",
+        "rag",
+        "payments"
+      ]
     }
   ]
 }

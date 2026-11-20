@@ -2,6 +2,18 @@
 
 All notable changes to the AgentStack Claude Code plugin.
 
+## [0.4.27] — 2026-11-11
+
+### Changed
+
+- Manifest **0.4.27** — Flow Spine + Order Manager parity with Core (execute budget copy, IAP discovery ladder).
+
+## [0.4.26] — 2026-11-04
+
+### Changed
+
+- Plugin manifest **0.4.26** — aligned with Core AgentGit / AgentBus release.
+
 ## [Unreleased]
 
 ### Added

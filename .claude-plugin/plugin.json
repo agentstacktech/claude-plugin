@@ -1,7 +1,7 @@
 {
   "name": "agentstack",
-  "description": "One MCP tool (agentstack.execute) for the full AgentStack catalog — hosting (/s/), storage, 8DNA, logic, buffs, payments, Agents Fleet, RAG, messenger, integrations. Live capabilities from GET /mcp/actions. OAuth Device Code via scripts/device-login.mjs; skills, commands, and agents route Claude to the platform instead of custom backend glue.",
-  "version": "0.4.18",
+  "description": "Work Graph control plane: bound project starts at agents.work_next (recipe mcp_work_loop_v1) via one MCP tool (agentstack.execute). The plugin ships one remote server in .mcp.json (https://agentstack.tech/mcp, type http). Sign in from /mcp. Do not add a second server with an Authorization header. Catalog search is fallback.",
+  "version": "0.4.27",
   "author": {
     "name": "AgentStack",
     "email": "support@agentstack.tech"

@@ -4,13 +4,18 @@ description: Rank MCP actions for a user intent using live catalog and discovery
 
 # /agentstack:discover
 
-## Discovery ladder
+## Discovery ladder (when unsure)
 
-1. `discovery.status`
-2. `GET /mcp/actions/summary` or full `GET /mcp/actions`
-3. `discovery.search` / `discovery.describe`
-4. `/mcp/discover/by_intent` when available
-5. Match skill under `skills/agentstack-*` (see `agentstack-discovery` skill)
+Mirror of `onboarding.discovery_ladder` (same list as the Cursor command).
+
+<!-- BEGIN:AUTOGEN-DISCOVERY-LADDER-COMMAND -->
+0. `/mcp/prompts/get?name=agentstack_session_setup`
+1. `agents.work_next`
+2. `discovery.status`
+3. `discovery.search`
+4. `discovery.describe`
+5. `preflight.check`
+<!-- END:AUTOGEN-DISCOVERY-LADDER-COMMAND -->
 
 ## Steps
 

@@ -26,13 +26,17 @@ Domain details live in per-domain skills under `skills/agentstack-*`.
 
 ## Claude Code setup
 
-1. Run `/agentstack:login` or `node scripts/device-login.mjs --scope-preset=full`
-2. Configure MCP: `claude mcp add agentstack --transport http https://agentstack.tech/mcp --header "Authorization: Bearer …"`
-3. Verify: `claude mcp list` and `/mcp`
+The plugin already registers one server in `.mcp.json` (`type: http`, `https://agentstack.tech/mcp`, no Authorization header).
+
+1. Install the plugin and run `claude mcp list`. The server name is `agentstack`.
+2. Open `/mcp` and finish the browser sign-in when Claude asks.
+3. Do not run `claude mcp add agentstack` with an `Authorization` header. That second entry blocks OAuth and leaves the plugin server unused.
+
+Device Code (`/agentstack:login`) is only for when the browser prompt never appears.
 
 ## If unsure
 
-`agentstack.execute` with `{ "action": "discovery.list" }` or `GET /mcp/actions`. Only write custom code when no action fits.
+Bound project: call `agents.work_next` (recipe `mcp_work_loop_v1`) before catalog search. `discovery.search` is fallback only when no `packet.next_action`. One-shot CRM or upload may call one domain action. If nothing matches — only then write custom code.
 
 ## Error recovery
 

@@ -1,5 +1,5 @@
 ---
-description: Sign in to AgentStack with OAuth Device Code and configure Claude Code MCP.
+description: Sign in on the plugin MCP server. Do not add a second Claude server.
 ---
 
 # /agentstack:login
@@ -21,7 +21,7 @@ node scripts/device-login.mjs --scope-preset=full
 ```
 
 2. Approve in the browser at the printed Activate URL.
-3. Run the printed `claude mcp add agentstack …` command once.
+3. Do not run `claude mcp add agentstack` if `.mcp.json` already lists `agentstack`. A header on that name stops OAuth. Put the bearer only on a separate name, `agentstack-bearer`, and disable the plugin server for that session.
 4. Verify:
 
 ```bash
@@ -34,7 +34,7 @@ claude mcp list
 If OAuth is unavailable, create an anonymous project/API key per `MCP_QUICKSTART.md`:
 
 ```bash
-claude mcp add agentstack --transport http https://agentstack.tech/mcp \
+claude mcp add agentstack-bearer --transport http https://agentstack.tech/mcp \
   --header "X-API-Key: <agentstack_api_key>" \
   --header "Content-Type: application/json"
 ```
