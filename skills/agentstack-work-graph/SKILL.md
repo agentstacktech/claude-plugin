@@ -7,18 +7,35 @@ description: Use FIRST when a project is bound and the task is ongoing work, a p
 
 Gene: `core.agents.work_graph.gen1`. One loop. Domain skills run only when `next_action` names them.
 
+## Platform Phase 0 (reports ↔ bus ↔ WG)
+
+- Internal ops docs: not in public mirror — use `GET /mcp/actions`.
+
+Never call `discovery.describe` without `params.action`.
+
 ## Loop
 
 1. No `project_id`: `agentstack_session_setup` only. Do not call `discovery.search`.
 2. Bound project: `agents.work_next`. Default `detail=compact` returns **values** (`state`, numeric `revision`, `next_action`, `reason`) — not type-sketch (`revision: "int"`). Use `detail=skeleton` only on non–Work Graph reads when you need field names/types.
 3. If `next_action` is set, call that action. Do not `discovery.search`.
 4. Default `detail=compact` **without** expand. Add `expand: ["instruction_packet", "blocked_work"]` only when `state=blocked` or `detail=full` — see `discovery.describe` → `agents.work_next` → `loop_compact.recommended_expand`.
-5. Cheap batch on one sync `agentstack.execute`: `agents.work_next`, `agents.plan_get`, `agents.plan_claim`.
+5. Cheap batch on one sync `agentstack.execute`: `agents.work_next`, `agents.plan_get`, `agents.plan_claim` (same `project_id` + `home`). When `plan_get` and `work_next` share a batch, the controller stamps `_work_graph_batch_handoff` so compact `plan_get` may build claim eligibility without `include_claimable` on every solo read.
 6. One per sync execute: `agents.plan_propose`, `agents.plan_apply_proposal`, `agents.plan_recovery_scan`, `context.get`, plus heavy LLM (`bots.simulate`, `agents.run` with `wait=true`).
 
 ## `result_kind` before claim
 
 After `agents.work_next`, read **`result_kind`** (or `state` + `blocked_work`). Do **not** call `agents.plan_claim` when `result_kind` is `work_graph_blocked` or `work_graph_waiting` — follow `next_action` / recovery (`agents.ensure_agent`, `agents.plan_recovery_scan`) first. Compact packets may omit fat `execution`; use `expand: ["instruction_packet"]` when blocked.
+
+## `operator_closure` (human gate)
+
+When `blocked_reason_code` or `reason` is **`operator_closure`** (or compact includes **`operator_gate`**):
+
+1. **Stop** — no `plan_claim`, no tenant code, no `generation.promote` until the operator answers in chat.
+2. **Speak up** — paste the short summary from `operator_gate.messages` (ru/en) and ask the project owner for an explicit yes/no on that leaf (`blocked_node_id` / `node_id`).
+3. After approval — `agents.plan_patch` with `set_meta` `gates_passed=true` and `gate_evidence` (who/when); then `agents.work_next` again.
+4. Optional read: `recovery_actions` / `recovery.next_actions` may include `agents.plan_get` for the blocked leaf.
+
+Do **not** treat `partial_success` on `work_next` as a hard failure; do treat silent idle as wrong when `operator_gate.required` is true.
 
 ## Rank-only discovery batch (REM-1118-C-02)
 
@@ -53,7 +70,7 @@ After deploy, use **per-action** `discovery.describe` (`{"action":"agents.work_n
 | `agents.work_next` | `loop_compact` | Hot loop: `detail=compact`, `home=project`, recipe `mcp_work_loop_v1` |
 | `agents.plan_get` | `slice_compact` | Read slice: `limit=20`, `max_depth=0` |
 | `agents.plan_patch` | `ops_compact` | Canonical ops + aliases (`add` → `add_child`); `archive_ids_only` batch |
-| `agents.plan_claim` | `claim_compact` | CAS: `if_match_revision` + `node_ids` |
+| `agents.plan_claim` | `claim_compact` | CAS: `if_match_revision` + `node_ids`; **`agent_id`** optional when execute `context.agent_id` is set (coercion) |
 | `agents.plan_propose` | `propose_compact` | Modes: `decompose_node`, `repair_plan`, … |
 | `agents.plan_apply_proposal` | `apply_compact` | CAS apply after propose; same `env_uuid` / `validation_mode` |
 | `agents.plan_recovery_scan` | `recovery_compact` | Read-only scan; follow with repair propose |
@@ -106,6 +123,10 @@ Step-level batch DAG: use `dependsOn` (or `depends_on`) on each step object — 
 | `continueOnError` | `false` | When `false`, a failed step skips downstream dependents; plain reads may still continue per mixed-batch policy |
 
 Hoist `workflow_run_id` and `observed` on the next `options` after every workflow-bound execute.
+
+## Substrate gates (monorepo)
+
+When changing Core/shared/frontend MCP spine: `npm run audit:closed-loop-harness:fast`, `audit:deploy-tenant-boundary`, `audit:mcp-module-line-budget`, `audit:neurocache-adoption`. Platform playbook gene: `repo.ops.closed_loop.harness.gen1` (monorepo Compass — not in tenant bundle).
 
 ## References
 
