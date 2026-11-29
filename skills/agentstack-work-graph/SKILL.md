@@ -9,7 +9,7 @@ Gene: `core.agents.work_graph.gen1`. One loop. Domain skills run only when `next
 
 ## Platform Phase 0 (reports ↔ bus ↔ WG)
 
-- Internal ops docs: not in public mirror — use `GET /mcp/actions`.
+Before claiming platform repair work (`project_id=1`): recipe **`mcp_platform_intake_v1`** — intake snapshot lists `merged_actionable.suggested_report_ids` (not an MCP action) and `orphan_backlog`; prefer `diagnostics.reports.ingest_orphans` (`dry_run=true` first) when `orphan_count > 0`.
 
 Never call `discovery.describe` without `params.action`.
 
