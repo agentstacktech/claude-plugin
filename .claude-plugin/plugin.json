@@ -1,7 +1,7 @@
 {
   "name": "agentstack",
   "description": "Work Graph control plane: bound project starts at agents.work_next (recipe mcp_work_loop_v1) via one MCP tool (agentstack.execute). The plugin ships one remote server in .mcp.json (https://agentstack.tech/mcp, type http). Sign in from /mcp. Do not add a second server with an Authorization header. Catalog search is fallback.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "AgentStack",
     "email": "support@agentstack.tech"
